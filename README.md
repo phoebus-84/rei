@@ -1,50 +1,60 @@
-# sv
+# rei
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+The website of a small real-estate agency in Ivrea, in the Canavese area of Piedmont. It is more than a brochure. It estimates what a home is worth and hands the estimate to the agent as a lead, it shows the agency's listings, and it publishes a page for each town and each kind of search, so the agency can be found town by town.
 
-## Creating a project
+The site is in Italian. It is not launched yet.
 
-If you're seeing this, you've probably already done this step. Congrats!
+![Home page](docs/screenshots/home.jpg)
 
-```bash
-# create a new project in the current directory
-npx sv create
+## What it does
 
-# create a new project in my-app
-npx sv create my-app
-```
+**A valuation that produces leads.** A three-step form asks where the home is, how big it is, its condition, its floor and what comes with it. The estimate starts from the town's average price per square metre (Borsino Immobiliare data for the province of Turin) and applies corrections for condition, floor, lift and type of house. The visitor gets a range, not a single number. The agent gets the lead by email, with the property data attached.
 
-## Developing
+![The valuation form](docs/screenshots/valuation.jpg)
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+**Listings.** Search by contract, type, price, rooms, bedrooms, condition and heating, or by distance from a place. Registered visitors can save homes. Each listing has a gallery and a contact form.
 
-```bash
-npm run dev
+**A page for each town.** For every town covered there is a page for homes for sale, one for homes to rent and one for valuations. Each has its own listings, the local average prices and text written for that search. The sitemap and robots.txt are generated.
 
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
+![Homes for sale in Ivrea, with local market prices](docs/screenshots/local-page.jpg)
 
-## Location Lookup
+**Admin.** The agent manages listings, valuation requests and the text of the town pages from the site's own admin area.
 
-Property geocoding and nearby listing filters use the app endpoint at `/api/geocode`, which proxies Nominatim search server-side. Configure these optional environment variables in deployment:
+**On a phone.**
 
-```bash
-NOMINATIM_BASE_URL=https://nominatim.openstreetmap.org
-NOMINATIM_USER_AGENT="REI Casa/1.0 (contact@example.com)"
-NOMINATIM_EMAIL=contact@example.com
-```
+<p>
+<img src="docs/screenshots/mobile-home.jpg" width="260" alt="Home page on a phone">
+<img src="docs/screenshots/mobile-valuation.jpg" width="260" alt="Valuation form on a phone">
+</p>
 
-The public Nominatim service requires identifying requests, caching, a maximum of one upstream request per second, and the ability to switch providers. Browser code should keep calling `/api/geocode`, not `nominatim.openstreetmap.org` directly.
+## Stack
 
-## Building
+SvelteKit 2 and Svelte 5, TypeScript, Tailwind CSS, bits-ui. PocketBase for data, accounts and images. Paraglide for the Italian and English messages. Email over SMTP with Resend. Place search with Nominatim. Deployed on Vercel. Tests with Vitest.
 
-To create a production version of your app:
+## Run it locally
+
+You need [Bun](https://bun.sh) and [PocketBase 0.24.2](https://github.com/pocketbase/pocketbase/releases/tag/v0.24.2).
 
 ```bash
-npm run build
+bun install
+cp .env.example .env
+
+# Put the PocketBase binary for your system in admin/, then:
+./admin/pocketbase serve        # applies the migrations in admin/pb_migrations
+                                # create the admin account at http://127.0.0.1:8090/_/
+
+bun run dev
 ```
 
-You can preview the production build with `npm run preview`.
+`bun run test` runs the tests. `bun run build` builds for Vercel.
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+## Documentation
+
+- [PocketBase collections and access rules](docs/pocketbase-setup.md)
+- [Valuation leads](docs/valuation-leads.md)
+- [SEO collections for the town pages](docs/seo-collections.md)
+- [Where the market prices come from, and how to refresh them](docs/borsino-market-data.md)
+
+## How it is made
+
+Written by [phoebus-84](https://github.com/phoebus-84) with coding agents. The agents' instructions are in `AGENTS.md`, and the work is tracked with [beads](https://github.com/steveyegge/beads) in `.beads/`.

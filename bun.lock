@@ -2,7 +2,7 @@
   "lockfileVersion": 1,
   "workspaces": {
     "": {
-      "name": "paons_immobiliare",
+      "name": "rei",
       "dependencies": {
         "@inlang/paraglide-sveltekit": "^0.11.1",
         "@tailwindcss/typography": "^0.5.15",

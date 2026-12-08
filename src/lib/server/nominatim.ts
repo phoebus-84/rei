@@ -3,7 +3,7 @@ import type { LocationSuggestion } from '$lib/location';
 
 const DEFAULT_NOMINATIM_BASE_URL = 'https://nominatim.openstreetmap.org';
 const DEFAULT_USER_AGENT =
-	'paons_immobiliare/0.0.1 (real estate location search; configure NOMINATIM_USER_AGENT)';
+	'rei/0.0.1 (real estate location search; configure NOMINATIM_USER_AGENT)';
 const CACHE_TTL_MS = 1000 * 60 * 60 * 24;
 const MIN_REQUEST_INTERVAL_MS = 1100;
 const MAX_QUERY_LENGTH = 160;

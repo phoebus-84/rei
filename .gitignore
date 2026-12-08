@@ -24,3 +24,11 @@ vite.config.ts.timestamp-*
 
 # Paraglide
 src/lib/paraglide
+
+# PocketBase: local binary and data (download the binary, see README)
+/admin/pocketbase
+/admin/pb_data/
+
+# AI planning notes (see AGENTS.md) and local files
+/history/
+/.local/

@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 
-const sourcePath = 'valutazione_borsino.html';
+const sourcePath = 'scripts/data/valutazione_borsino.html';
 const targetPath = 'src/lib/valuation/borsino-market-data.ts';
 const html = fs.readFileSync(sourcePath, 'utf8');
 const rows = [...html.matchAll(/<tr>[\s\S]*?<\/tr>/g)].map(([row]) => row);

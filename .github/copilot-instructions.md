@@ -1,4 +1,4 @@
-# GitHub Copilot Instructions for paons_immobiliare
+# GitHub Copilot Instructions for rei
 
 ## Project Overview
 
